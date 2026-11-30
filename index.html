@@ -199,6 +199,7 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:13.5px;border-top:1px sol
 .lb{position:fixed;inset:0;background:rgba(10,14,12,.86);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
 .lb.on{display:flex}
 .lb img,.lb video{max-width:min(1400px,96vw);max-height:90vh;border-radius:10px;background:#fff}
+.lb video.lb-wide{width:min(1100px,96vw);background:#000}
 .lb button{position:absolute;top:14px;right:16px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
 </style>
 </head>
@@ -220,7 +221,8 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:13.5px;border-top:1px sol
     <p class="sub">Forty manipulation tasks built around hidden traps that blind retries cannot get past. LEAF measures whether an agent detects its failure, diagnoses the cause, and changes what it does.</p>
     <div class="authors" id="authors">Anonymous authors · under review</div>
     <div class="btns">
-      <a class="btn primary" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper <small>soon</small></a>
+      <a class="btn primary" href="https://arxiv.org/abs/2611.36670" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper</a>
+      <a class="btn" id="overview-video" href="static/video/leaf_overview.mp4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Video</a>
       <a class="btn" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Code <small>soon</small></a>
       <a class="btn" href="https://huggingface.co/datasets/COCOMatrix/LEAF-Bench"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Replay data</a>
       <a class="btn" href="#leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21V11M16 21V3M12 21v-6M4 21h16"/></svg>Leaderboard</a>
@@ -463,6 +465,9 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:13.5px;border-top:1px sol
   function close(){lb.classList.remove('on');lbc.innerHTML='';}
   document.getElementById('lbx').onclick=close; lb.onclick=function(e){if(e.target===lb)close();};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  document.getElementById('overview-video').addEventListener('click',function(e){e.preventDefault();
+    var v=document.createElement('video');v.src='static/video/leaf_overview.mp4';v.poster='static/poster/leaf_overview.jpg';
+    v.controls=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.className='lb-wide';open(v);});
   document.querySelectorAll('figure.fig img, .find img').forEach(function(im){im.addEventListener('click',function(){var c=new Image();c.src=im.src;c.alt=im.alt;open(c);});});
 
   // videos
